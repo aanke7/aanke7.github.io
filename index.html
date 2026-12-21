@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karthik Ankem portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science graduate focused on AI, computer vision and mobile apps. Visitors read a short bio, watch animated explainers of a threat-detection camera and a heart alert app, try an interactive threat risk scorer with sliders, browse five projects, see skills, education and experience, and find contact details. It opens with an illustrated camera view showing object detection boxes and threat levels. Also known as a developer portfolio, personal site or about-me page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#111a20,#eef2f4);--mute:light-dark(#4b5961,#a3b0b7);--deep:#0f1b22;--deep2:#17262f;--acc:#ff5a1f;--line:light-dark(#dfe5e8,#24343d);--card:light-dark(#f4f6f7,#142026);--safe:#2bb673;--watch:#f2c230;--alert:#ff8a1f;--high:#e8323c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav b{font-family:Sora;font-size:18px;margin-right:auto}
+nav b span{color:var(--acc)}
+nav a{text-decoration:none;font-size:15px;color:#c9d5db;padding:8px 2px}
+nav a:hover,nav a:focus-visible{color:#fff}
+@media(max-width:560px){nav .links{width:100%;display:flex;gap:16px;overflow-x:auto}}
+</style>
+<nav><div class="wrap"><b>Karthik Ankem<span>.</span></b><div class="links"><a href="#about">About</a><a href="#demo">Demo</a><a href="#action">See it work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:800}
+.hero .role{font-family:Sora;font-weight:500;color:var(--acc);font-size:clamp(18px,2.2vw,22px);margin:14px 0 18px}
+.hero p{color:#c9d5db;max-width:56ch;font-size:17px;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--acc)}
+.btn.p{background:var(--acc);color:#111}
+.btn.s{color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.where{margin-top:18px;font-size:14px;color:#8fa2ac}
+.scan{animation:scan 4s linear infinite}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(320px)}}
+.cam{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 30px 60px -20px #000}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band"><div class="wrap">
+<div>
+<h1>Karthik Ankem</h1>
+<div class="role">AI, computer vision and mobile developer</div>
+<p>I'm a Computer Science graduate from Elmhurst University (December 2026). I build AI and mobile apps that solve real problems, especially around personal safety, from real-time threat detection with YOLO and OpenCV to secure Flutter and React Native apps.</p>
+<div class="btns"><a class="btn p" href="mailto:Karthikankem7@gmail.com">Email me</a><a class="btn s" href="#projects">See my projects</a></div>
+<div class="where">Open to AI/ML, Computer Vision and Software Engineering roles in India · Karthikankem7@gmail.com</div>
+</div>
+<svg class="cam" viewBox="0 0 560 400" role="img" aria-label="Illustration of a camera view with detection boxes labeled Safe, Watch and Alert">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4554"/><stop offset="1" stop-color="#5d7f8c"/></linearGradient>
+<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a52"/><stop offset="1" stop-color="#1c262c"/></linearGradient>
+<linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="560" height="400" rx="18" fill="url(#sky)"/>
+<path d="M0 170 L70 150 L70 120 L130 120 L130 95 L200 95 L200 140 L250 140 L250 110 L320 110 L320 150 L400 150 L400 105 L470 105 L470 140 L560 140 L560 230 L0 230Z" fill="#3c5966" opacity=".8"/>
+<path d="M0 200 L90 200 L90 160 L170 160 L170 185 L240 185 L240 150 L300 150 L300 190 L380 190 L380 165 L460 165 L460 195 L560 195 L560 250 L0 250Z" fill="#2c434e"/>
+<g fill="#ffd27a" opacity=".85"><rect x="104" y="172" width="10" height="12"/><rect x="124" y="172" width="10" height="12"/><rect x="252" y="162" width="10" height="12"/><rect x="398" y="176" width="10" height="12"/><rect x="418" y="176" width="10" height="12"/></g>
+<path d="M0 250 L560 250 L560 400 L0 400Z" fill="url(#road)"/>
+<path d="M280 250 L240 400 M280 250 L320 400" stroke="#56666e" stroke-width="2"/>
+<g stroke="#c9d0d3" stroke-width="5" stroke-dasharray="18 16" opacity=".55"><path d="M280 262 L280 400"/></g>
+<rect x="484" y="120" width="6" height="140" fill="#1a252b"/><path d="M470 120 h34 v8 h-34z" fill="#1a252b"/><path d="M462 128 L512 128 L540 270 L434 270Z" fill="url(#lamp)"/>
+<ellipse cx="120" cy="352" rx="38" ry="7" fill="#0c1317" opacity=".6"/>
+<g fill="#22313a"><circle cx="120" cy="250" r="14"/><path d="M102 268 q18 -8 36 0 l6 50 l-8 0 l-4 34 l-8 0 l-2 -30 l-4 30 l-8 0 l-4 -34 l-8 0z"/></g>
+<path d="M104 268 q16 -6 30 0 l2 14 q-17 -5 -34 0z" fill="#3b5260"/>
+<ellipse cx="350" cy="330" rx="30" ry="6" fill="#0c1317" opacity=".6"/>
+<g fill="#1d2a32"><circle cx="350" cy="236" r="12"/><path d="M334 252 q16 -7 32 0 l5 44 l-7 0 l-3 30 l-7 0 l-2 -26 l-3 26 l-7 0 l-3 -30 l-7 0z"/></g>
+<ellipse cx="200" cy="300" rx="22" ry="4" fill="#0c1317" opacity=".6"/>
+<path d="M186 300 l4 -26 h20 l4 26z" fill="#5a3b2a"/><path d="M190 274 h20 v-4 q-10 -8 -20 0z" fill="#7a5038"/>
+<g fill="none" stroke-width="3">
+<rect x="92" y="228" width="58" height="130" rx="4" stroke="var(--safe)"/>
+<rect x="326" y="216" width="50" height="118" rx="4" stroke="var(--watch)"/>
+<rect x="178" y="262" width="44" height="42" rx="4" stroke="var(--alert)"/>
+</g>
+<g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600">
+<rect x="92" y="208" width="92" height="20" rx="3" fill="var(--safe)"/><text x="98" y="222" fill="#062012">Person · Safe</text>
+<rect x="326" y="196" width="102" height="20" rx="3" fill="var(--watch)"/><text x="332" y="210" fill="#2a2000">Person · Watch</text>
+<rect x="178" y="242" width="88" height="20" rx="3" fill="var(--alert)"/><text x="184" y="256" fill="#2a1200">Bag · Alert</text>
+</g>
+<g font-family="Inter,system-ui,sans-serif" font-size="12" fill="#fff">
+<rect x="14" y="14" width="168" height="26" rx="13" fill="#000" opacity=".5"/><circle cx="30" cy="27" r="5" fill="var(--high)"/><text x="42" y="31">LIVE · YOLO detection</text>
+<rect x="378" y="14" width="168" height="26" rx="13" fill="#000" opacity=".5"/><text x="392" y="31">Risk score: 0.42 · Watch</text>
+</g>
+<rect class="scan" x="0" y="40" width="560" height="3" fill="var(--acc)" opacity=".7"/>
+<g stroke="#fff" stroke-width="3" fill="none" opacity=".7"><path d="M14 64 v-18 h18 M546 64 v-18 h-18 M14 336 v18 h18 M546 336 v18 h-18"/></g>
+</svg>
+</div></header>
+
+<style>
+.levels{background:var(--deep2);color:#fff;padding-block:18px}
+.levels .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lv{border-radius:10px;padding:10px 14px;font-weight:600;font-size:15px;color:#111}
+.lv small{display:block;font-weight:400;font-size:13px}
+@media(max-width:600px){.levels .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="levels band"><div class="wrap">
+<div class="lv" style="background:var(--safe)">Safe<small>No threat detected</small></div>
+<div class="lv" style="background:var(--watch)">Watch<small>Keep an eye on it</small></div>
+<div class="lv" style="background:var(--alert)">Alert<small>Possible danger</small></div>
+<div class="lv" style="background:var(--high);color:#fff">High Alert<small style="color:#ffe">Notify trusted contacts</small></div>
+</div></div>
+
+<style>
+#about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+#about h2,#demo h2{font-size:clamp(30px,4vw,44px);margin-bottom:16px}
+#about p{margin:0 0 14px;font-size:17px}
+.facts{display:grid;gap:12px}
+.fact{border-left:4px solid var(--acc);padding:6px 0 6px 16px}
+.fact b{display:block;font-family:Sora;font-size:20px}
+.fact span{color:var(--mute);font-size:15px}
+@media(max-width:760px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="band"><div class="wrap">
+<div>
+<h2>About me</h2>
+<p>I'm Karthik, a Computer Science graduate from Elmhurst University near Chicago, originally from India. I like building technology that protects people.</p>
+<p>My main project is a wearable safety system that watches the scene through a camera, scores how risky it is, and alerts the people you trust before things go wrong. I'm also building FirstCare, an Android app that watches your heart rate and gets help when something goes wrong. Along the way I've built mobile apps in Flutter and React Native, including my Senior Capstone fitness tracker, and studied generative AI in biology.</p>
+<p>I'm now moving back to India and looking for a team where I can work on AI, computer vision or mobile products that matter.</p>
+</div>
+<div class="facts">
+<div class="fact"><b>0.95 mAP50</b><span>My fine-tuned YOLOv8 knife detector, 0.94 precision and 0.91 recall</span></div>
+<div class="fact"><b>5 projects built</b><span>From a safety camera to secure mobile apps</span></div>
+<div class="fact"><b>B.S. Computer Science</b><span>Elmhurst University, December 2026</span></div>
+<div class="fact"><b>Open to work in India</b><span>Bengaluru, Hyderabad or remote</span></div>
+</div>
+</div></section>
+
+<style>
+#demo{background:var(--deep);color:#fff}
+#demo .lead{color:#c9d5db}
+.dm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ctl{display:grid;gap:18px}
+.ctl label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.ctl label span{display:flex;justify-content:space-between;gap:10px}
+.ctl label em{font-style:normal;font-weight:400;color:#9fb1ba}
+.ctl input[type=range]{width:100%;height:32px;accent-color:var(--acc)}
+.ctl select{font:16px Inter,sans-serif;min-height:46px;border-radius:10px;border:1px solid #2f4552;background:var(--deep2);color:#fff;padding:0 12px}
+.ctl :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.out{background:var(--deep2);border-radius:18px;padding:clamp(20px,3vw,32px);text-align:center}
+.score{font-family:Sora;font-weight:800;font-size:clamp(56px,9vw,96px);line-height:1}
+.lvl{display:inline-block;margin:14px 0 18px;padding:8px 20px;border-radius:999px;font-weight:700;font-size:20px;color:#111;transition:background .3s}
+.meter{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--safe) 0 25%,var(--watch) 25% 50%,var(--alert) 50% 75%,var(--high) 75%);position:relative}
+.meter i{position:absolute;top:-6px;width:4px;height:26px;background:#fff;border-radius:2px;transform:translateX(-2px);transition:left .3s}
+#scene{width:100%;height:auto;display:block;border-radius:12px;margin-bottom:16px}
+#scene rect,#scene path,#scene g{transition:fill .8s,opacity .8s}
+.dp{transition:transform .9s ease}
+#dbob{animation:bob var(--bd,1.2s) ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.why{margin:16px 0 0;color:#c9d5db;font-size:15px;text-align:left}
+.note{font-size:13px;color:#8fa2ac;margin-top:16px}
+@media(max-width:760px){.dm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="demo" class="band"><div class="wrap">
+<h2>Try the risk scorer</h2>
+<p class="lead">My threat detection system weighs several things it sees before deciding how worried to be. Move the controls to see how the threat level changes.</p>
+<div class="dm">
+<div class="ctl">
+<label for="obj">What is detected
+<select id="obj"><option value="0">Nothing unusual</option><option value="0.35">Unknown bag or object</option><option value="0.9">Weapon-like object</option></select></label>
+<label for="dist"><span>How close <em id="distv"></em></span><input id="dist" type="range" min="0" max="100" value="40"></label>
+<label for="spd"><span>How fast they move <em id="spdv"></em></span><input id="spd" type="range" min="0" max="100" value="30"></label>
+<label for="pos">Body posture
+<select id="pos"><option value="0">Calm, walking</option><option value="0.5">Running</option><option value="0.9">Aggressive stance</option></select></label>
+<label for="env">Surroundings
+<select id="env"><option value="0">Daytime, busy street</option><option value="0.5">Evening, few people</option><option value="0.8">Night, empty area</option></select></label>
+</div>
+<div class="out" aria-live="polite">
+<svg id="scene" viewBox="0 0 400 240" role="img" aria-label="Scene that changes with the options: the person's distance, speed, posture, the object they hold and the time of day">
+<rect id="dsky" width="400" height="140" fill="#8fc3dc"/>
+<g id="dsun"><circle cx="340" cy="40" r="18" fill="#ffe08a"/></g>
+<g id="dmoon" opacity="0"><circle cx="340" cy="40" r="14" fill="#e8edf0"/><circle cx="346" cy="35" r="13" fill="#0f1b2a"/></g>
+<path id="dbld" d="M0 140 L0 90 L50 90 L50 70 L100 70 L100 100 L150 100 L150 60 L200 60 L200 95 L260 95 L260 75 L310 75 L310 100 L400 100 L400 140Z" fill="#5f7d8c"/>
+<g id="dwin" fill="#ffd27a" opacity="0"><rect x="62" y="80" width="8" height="10"/><rect x="80" y="80" width="8" height="10"/><rect x="162" y="72" width="8" height="10"/><rect x="180" y="90" width="8" height="10"/><rect x="272" y="86" width="8" height="10"/><rect x="290" y="86" width="8" height="10"/></g>
+<rect id="dgnd" y="140" width="400" height="100" fill="#8a949a"/>
+<path d="M200 140 L120 240 M200 140 L280 240" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+<g id="dlamp" opacity="0"><rect x="356" y="70" width="4" height="80" fill="#222"/><path d="M346 72 L370 72 L392 160 L324 160Z" fill="#ffd9a0" opacity=".35"/></g>
+<g id="dcrowd" fill="#3d4f58"><g transform="translate(40 168) scale(.45)"><circle cy="-108" r="12"/><path d="M-14 -94 h28 l4 50 h-8 l-2 44 h-8 l-2 -40 l-2 40 h-8 l-2 -44 h-8z"/></g><g transform="translate(90 158) scale(.35)"><circle cy="-108" r="12"/><path d="M-14 -94 h28 l4 50 h-8 l-2 44 h-8 l-2 -40 l-2 40 h-8 l-2 -44 h-8z"/></g><g transform="translate(330 172) scale(.5)"><circle cy="-108" r="12"/><path d="M-14 -94 h28 l4 50 h-8 l-2 44 h-8 l-2 -40 l-2 40 h-8 l-2 -44 h-8z"/></g></g>
+<g id="dp" class="dp">
+<g id="dbob">
+<ellipse cx="0" cy="0" rx="26" ry="5" fill="#000" opacity=".3"/>
+<g id="lines" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0"><path d="M-44 -90 h-26 M-40 -70 h-34 M-44 -50 h-22"/></g>
+<g id="pfill" fill="#1b2830">
+<g id="pc"><circle cy="-108" r="12"/><path d="M-14 -94 q14 -6 28 0 l4 50 h-6 l-3 44 h-8 l-1 -38 l-2 38 h-8 l-3 -44 h-6z"/></g>
+<g id="pr" style="display:none"><circle cx="10" cy="-106" r="12"/><path d="M-4 -92 q14 -4 26 4 l-6 46 l18 40 l-9 4 l-20 -34 l-14 34 l-9 -4 l12 -42 l-14 -10 l6 -8 l10 6z"/></g>
+<g id="pa" style="display:none"><circle cy="-108" r="12"/><path d="M-16 -94 h32 l22 -20 l6 6 l-24 26 l2 38 l14 44 h-9 l-14 -38 l-14 38 h-9 l14 -44 l2 -38 l-24 -26 l6 -6z"/></g>
+</g>
+<g id="ibag" style="display:none"><rect x="16" y="-52" width="22" height="20" rx="3" fill="#7a5038"/><path d="M20 -52 q7 -10 14 0" stroke="#7a5038" stroke-width="3" fill="none"/></g>
+<g id="iknife" style="display:none"><rect x="16" y="-60" width="6" height="12" fill="#333"/><path d="M22 -58 L44 -56 L22 -52Z" fill="#cfd6d9"/></g>
+<rect id="dbx" x="-34" y="-128" width="68" height="132" rx="4" fill="none" stroke-width="3"/>
+</g>
+</g>
+</svg>
+<div class="score" id="sc">0.00</div>
+<div class="lvl" id="lv">Safe</div>
+<div class="meter"><i id="mk"></i></div>
+<p class="why" id="why"></p>
+</div>
+</div>
+<p class="note">A simplified demo of the scoring idea, written for this page: a weighted score, plus safety rules that a weapon always raises the level. The real system uses live YOLO detections.</p>
+</div></section>
+
+<style>
+#action h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.act{background:var(--card);border-radius:18px;padding:18px;display:grid;gap:12px}
+.act h3{font-size:20px}
+.act svg{width:100%;height:auto;display:block;border-radius:12px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--mute);transition:background .3s,color .3s}
+.steps span.on{background:var(--acc);color:#111;font-weight:600}
+.cap{margin:0;color:var(--mute);font-size:15px;min-height:3em}
+.fig,.pop,.obj{transition:transform 1.2s ease,opacity .6s}
+.ecg{animation:ecg 2s linear infinite}
+@keyframes ecg{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+@media(max-width:760px){.acts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="action" class="band"><div class="wrap">
+<h2>See it in action</h2>
+<p class="lead">Short animations of how my two safety projects work, step by step.</p>
+<div class="acts">
+<div class="act">
+<h3>Threat detection camera</h3>
+<svg viewBox="0 0 400 260" role="img" aria-label="Animation of a person approaching the camera while the threat level rises from Safe to High Alert">
+<defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22394a"/><stop offset="1" stop-color="#4e6f7d"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#sk2)"/>
+<path d="M0 120 L60 120 L60 90 L120 90 L120 110 L180 110 L180 80 L250 80 L250 105 L320 105 L320 85 L400 85 L400 160 L0 160Z" fill="#2c434e"/>
+<rect x="0" y="160" width="400" height="100" fill="#26333a"/>
+<path d="M200 160 L150 260 M200 160 L250 260" stroke="#4a5a62" stroke-width="2"/>
+<g id="fig" class="fig" style="transform:translate(290px,118px) scale(.5)">
+<ellipse cx="0" cy="118" rx="26" ry="5" fill="#0c1317" opacity=".6"/>
+<circle cx="0" cy="12" r="12" fill="#1b2830"/>
+<path d="M-16 28 q16 -8 32 0 l6 46 l-8 0 l-4 44 l-8 0 l-2 -36 l-2 36 l-8 0 l-4 -44 l-8 0z" fill="#1b2830"/>
+<rect id="hold" class="obj" x="18" y="50" width="22" height="7" rx="2" fill="#b9c2c6" opacity="0"/>
+<rect id="bx" x="-30" y="-6" width="74" height="130" rx="4" fill="none" stroke-width="4" stroke="var(--safe)"/>
+<rect id="lbg" x="-30" y="-34" width="120" height="26" rx="4" fill="var(--safe)"/>
+<text id="lt" x="-24" y="-15" font-family="Inter,sans-serif" font-size="17" font-weight="700" fill="#111">Safe</text>
+</g>
+<rect x="10" y="10" width="150" height="24" rx="12" fill="#000" opacity=".5"/>
+<text id="rs" x="22" y="27" font-family="Inter,sans-serif" font-size="12" fill="#fff">Risk score 0.12</text>
+<g id="pop" class="pop" style="transform:translate(0,90px);opacity:0">
+<rect x="230" y="186" width="160" height="62" rx="12" fill="#fff"/>
+<circle cx="250" cy="206" r="8" fill="var(--high)"/>
+<text x="264" y="210" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#111">High Alert</text>
+<text x="242" y="232" font-family="Inter,sans-serif" font-size="11" fill="#333">Sent to trusted contacts</text>
+</g>
+</svg>
+<div class="steps" id="ts"><span>Detect</span><span>Track</span><span>Score</span><span>Alert</span></div>
+<p class="cap" id="tc"></p>
+</div>
+<div class="act">
+<h3>FirstCare heart alert</h3>
+<svg viewBox="0 0 400 260" role="img" aria-label="Animation of a heart-rate line that drops low, then a phone shows Are you OK and texts an emergency contact">
+<rect width="400" height="260" fill="#0f1b22"/>
+<g stroke="#1e313b" stroke-width="1">
+<path d="M0 60H400M0 100H400M0 140H400M0 180H400M40 0V260M120 0V260M200 0V260M280 0V260M360 0V260"/>
+</g>
+<svg x="0" y="70" width="250" height="110" viewBox="0 0 250 110">
+<path id="ecg" class="ecg" d="M0 55 h30 l8 -6 l6 6 h6 l6 -40 l8 75 l6 -35 h20 l8 -8 l8 8 h14 h30 l8 -6 l6 6 h6 l6 -40 l8 75 l6 -35 h20 l8 -8 l8 8 h14 h30 l8 -6 l6 6 h6 l6 -40 l8 75 l6 -35 h20 l8 -8 l8 8 h14" fill="none" stroke="var(--safe)" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+<text x="20" y="40" font-family="Inter,sans-serif" font-size="13" fill="#9fb1ba">Heart rate</text>
+<text id="bpm" x="20" y="232" font-family="Sora,sans-serif" font-size="40" font-weight="800" fill="var(--safe)">72</text>
+<text x="92" y="232" font-family="Inter,sans-serif" font-size="14" fill="#9fb1ba">bpm</text>
+<g>
+<rect x="268" y="30" width="112" height="206" rx="18" fill="#1f2c33" stroke="#3a4d57" stroke-width="3"/>
+<rect x="276" y="44" width="96" height="178" rx="10" fill="#e9eef0"/>
+<g id="ph1"><text x="284" y="70" font-family="Inter,sans-serif" font-size="11" fill="#333">FirstCare</text><text x="284" y="90" font-family="Inter,sans-serif" font-size="11" fill="#2bb673">Watching your</text><text x="284" y="104" font-family="Inter,sans-serif" font-size="11" fill="#2bb673">heart</text></g>
+<g id="ph2" opacity="0"><rect x="276" y="44" width="96" height="178" rx="10" fill="var(--high)"/><text x="324" y="100" text-anchor="middle" font-family="Sora,sans-serif" font-size="14" font-weight="800" fill="#fff">Are you OK?</text><text id="cd" x="324" y="140" text-anchor="middle" font-family="Sora,sans-serif" font-size="30" font-weight="800" fill="#fff">30</text><rect x="288" y="168" width="72" height="30" rx="15" fill="#fff"/><text x="324" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#111">I'm OK</text></g>
+<g id="ph3" opacity="0"><rect x="276" y="44" width="96" height="178" rx="10" fill="#fff"/><text x="324" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#111">Texting your</text><text x="324" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#111">emergency</text><text x="324" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#111">contact</text><rect x="288" y="160" width="72" height="30" rx="15" fill="var(--high)"/><text x="324" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">Call 911</text></g>
+</g>
+</svg>
+<div class="steps" id="fs"><span>Monitor</span><span>Detect</span><span>Check</span><span>Get help</span></div>
+<p class="cap" id="fc"></p>
+</div>
+</div>
+<p class="note" style="color:var(--mute)">Illustrations made for this page to explain each project. They are not screen recordings.</p>
+</div></section>
+
+<style>
+#projects h2,#skills h2,#experience h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pj{background:var(--card);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pj.big{grid-column:1/-1;background:var(--deep);color:#fff}
+.pj.big p,.pj.big li{color:#c9d5db}
+.pj h3{font-size:clamp(20px,2.4vw,26px)}
+.pj p{margin:0;color:var(--mute)}
+.pj ul{margin:0;padding-left:20px;color:var(--mute)}
+.pj li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.pj.big .tags span{border-color:#2f4552;color:#e6eef2}
+.pj .kind{font-size:14px;font-weight:600;color:var(--acc)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects" class="band"><div class="wrap">
+<h2>Projects</h2>
+<p class="lead">Things I've built, from real-time computer vision to private, secure mobile apps.</p>
+<div class="grid" id="pjgrid"></div>
+</div></section>
+
+<style>
+#skills{background:var(--card)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.sk div{background:var(--bg);border-radius:14px;padding:20px}
+.sk h3{font-size:17px;margin-bottom:10px;color:var(--acc)}
+.sk p{margin:0}
+</style>
+<section id="skills" class="band"><div class="wrap">
+<h2>Skills</h2>
+<p class="lead">The languages, models and tools I use in my projects.</p>
+<div class="sk" id="skgrid"></div>
+</div></section>
+
+<style>
+.tl{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;padding:20px 0;border-top:2px solid var(--line)}
+.row h3{font-size:19px}
+.row .org{color:var(--mute);font-size:15px;margin-top:4px}
+.row ul{margin:0;padding-left:20px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section id="experience" class="band"><div class="wrap">
+<h2>Education and experience</h2>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+#contact{background:var(--acc);color:#111}
+#contact h2{font-size:clamp(32px,5vw,52px)}
+#contact p{font-size:18px;max-width:52ch}
+#contact .btn{border-color:#111}
+#contact .btn.p{background:#111;color:#fff}
+#contact .mail{font-weight:600;font-size:19px;overflow-wrap:anywhere}
+footer{background:var(--deep);color:#8fa2ac;font-size:14px;padding:22px max(5vw,16px);text-align:center}
+</style>
+<section id="contact" class="band"><div class="wrap">
+<h2>Let's talk</h2>
+<p>I'm looking for AI/ML, Computer Vision or Software Engineering roles in India. Feel free to contact me.</p>
+<p class="mail">Karthikankem7@gmail.com</p>
+<div class="btns"><a class="btn p" href="mailto:Karthikankem7@gmail.com">Email me</a></div>
+</div></section>
+<footer>Karthik (Amal) Ankem · B.S. Computer Science, Elmhurst University</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pj=[
+{big:1,kind:'Main project',t:'AI-Powered Threat Detection & Personal Safety System',d:'A wearable safety system that uses real-time computer vision to spot people, objects and possibly dangerous situations, then warns the people you trust.',b:['Fine-tuned a YOLOv8 knife detector to 0.95 mAP50, with 0.94 precision and 0.91 recall on 835 validation images','Detects people and objects in real time with YOLO and OpenCV, at about 4 ms per image on a GPU','Scores each scene with a weighted risk algorithm using object type, distance, movement speed, body posture and surroundings','Sorts threats into four levels: Safe, Watch, Alert and High Alert','Runs on the device for low-latency processing, and sends Bluetooth alerts to friends and family'],tags:['Python','OpenCV','YOLO','Deep Learning','Edge AI','Bluetooth']},
+{kind:'Health safety app · in development',t:'FirstCare: Heart Emergency Alert App',d:'An Android app that watches your heart rate and asks "Are you OK?" when something looks wrong, then helps you reach family or emergency services fast.',b:['Connects to a Bluetooth heart-rate sensor and keeps monitoring in the background, even with the screen off','Reads heart-rate data from smartwatches through Android Health Connect','Shows a full-screen "Are you OK?" alert if heart rate stays too high or too low, or the pulse signal drops','Starts a 30-second check, then lets you text an emergency contact or call 911'],tags:['React Native','Expo','Bluetooth LE','Health Connect','Android']},
+{kind:'Senior Capstone',t:'Fitness Tracker & Workout Log',d:'A cross-platform app for logging strength workouts, sets and reps, and tracking progress over time.',b:['Logs resistance-training sessions by set, rep and muscle group','Stores workout history and progress in a Supabase database'],tags:['React Native','Expo','JavaScript','Supabase']},
+{kind:'Mobile app',t:'Disguised Hydration & Messaging App',d:'A cross-platform app that looks like a water tracker but hides a private messaging interface.',b:['Secure Supabase backend','Biometric login for privacy'],tags:['Flutter','Supabase','Biometrics']},
+{kind:'Class project',t:'Generative Biology: Designing Life with AI',d:'Co-designed and presented a project on how generative AI is used in life sciences and computational biology.',b:['Studied generative models for biological sequence design','Compared model architectures and AI-driven molecular synthesis workflows'],tags:['Python','PyTorch','Generative AI']}
+];
+document.getElementById('pjgrid').innerHTML=pj.map(p=>`<article class="pj${p.big?' big':''}"><div class="kind">${esc(p.kind)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
+const sk=[['AI and computer vision','YOLO, OpenCV, PyTorch, deep learning, object detection, generative AI, edge AI'],['Languages','Python, Java, C, C#, JavaScript, SQL, Standard ML, Assembly (MASM)'],['Mobile','Flutter, React Native, Expo, Bluetooth LE, Android Health Connect, biometric authentication'],['Backend and tools','Supabase, PostgreSQL, Git']];
+document.getElementById('skgrid').innerHTML=sk.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+const tl=[['B.S. Computer Science','Elmhurst University · December 2026',['Senior Capstone: Fitness Tracker & Workout Log (React Native, Supabase)']],['Student Ambassador','Elmhurst University',['Represent the university to prospective students and families','Help run large campus events and support student recruitment']],['Dining Services Assistant','Elmhurst University',['Handle time-sensitive work in a fast-paced team','Follow safety protocols and keep daily operations running smoothly']]];
+const $=i=>document.getElementById(i);
+const lvls=[[0.25,'Safe','var(--safe)'],[0.5,'Watch','var(--watch)'],[0.75,'Alert','var(--alert)'],[1.01,'High Alert','var(--high)']];
+const word=(v,a)=>v<34?a[0]:v<67?a[1]:a[2];
+function score(){
+const o=+$('obj').value,d=+$('dist').value/100,s=+$('spd').value/100,p=+$('pos').value,e=+$('env').value;
+const parts=[['object type',o*0.4],['distance',d*0.2],['speed',s*0.15],['posture',p*0.15],['surroundings',e*0.1]];
+let t=Math.min(1,parts.reduce((a,b)=>a+b[1],0));
+if(o>=0.6)t=Math.max(t,d>0.6||p>=0.5?0.8:0.6);
+else if(o>0.2&&d>0.7&&p>=0.5)t=Math.max(t,0.5);
+const L=lvls.find(x=>t<x[0]);
+$('sc').textContent=t.toFixed(2);
+$('lv').textContent=L[1];$('lv').style.background=L[2];$('lv').style.color=L[1]==='High Alert'?'#fff':'#111';
+$('mk').style.left=(t*100)+'%';
+$('distv').textContent=word(+$('dist').value,['Far away','Nearby','Very close']);
+$('spdv').textContent=word(+$('spd').value,['Slow','Normal','Fast']);
+const top=parts.slice().sort((a,b)=>b[1]-a[1])[0];
+const sc=0.4+d*1.0;
+$('dp').style.transform=`translate(200px,${150+d*80}px) scale(${sc})`;
+$('dbx').setAttribute('stroke',getComputedStyle(document.documentElement).getPropertyValue(L[2].slice(4,-1))||'#2bb673');
+$('dbob').style.setProperty('--bd',(1.2-s*0.85).toFixed(2)+'s');
+$('lines').setAttribute('opacity',(s*0.9).toFixed(2));
+const pk=p<0.25?'pc':p<0.7?'pr':'pa';
+['pc','pr','pa'].forEach(i=>$(i).style.display=i===pk?'':'none');
+$('dbx').setAttribute('x',pk==='pc'?-34:-44);$('dbx').setAttribute('width',pk==='pc'?68:96);
+$('ibag').style.display=o>0.2&&o<0.6?'':'none';
+$('iknife').style.display=o>=0.6?'':'none';
+const sky=e<0.25?['#8fc3dc','#8a949a','#5f7d8c',0,1]:e<0.65?['#d9825b','#5e5a5a','#4b4f63',0.6,1]:['#0f1b2a','#2a3238','#1f2d38',1,0];
+$('dsky').setAttribute('fill',sky[0]);$('dgnd').setAttribute('fill',sky[1]);$('dbld').setAttribute('fill',sky[2]);
+$('dwin').setAttribute('opacity',sky[3]);$('dlamp').setAttribute('opacity',e>0.65?1:0);
+$('dsun').setAttribute('opacity',e<0.25?1:e<0.65?0.6:0);$('dmoon').setAttribute('opacity',e>0.65?1:0);
+$('pfill').setAttribute('fill',e>0.65?'#6d7f88':'#1b2830');
+$('dcrowd').setAttribute('opacity',e<0.25?1:e<0.65?0.4:0);
+$('why').textContent=o>=0.6?(t>=0.75?'Weapon-like object up close or with threatening movement: always High Alert.':'A weapon-like object is always at least Alert, whatever else is happening.'):t<0.05?'Nothing here raises the score.':'Biggest factor right now: '+top[0]+'.';
+}
+['obj','dist','spd','pos','env'].forEach(i=>$(i).addEventListener('input',score));
+score();
+const T=[
+{x:290,y:118,s:.5,lv:'Safe',c:'var(--safe)',r:'0.12',o:0,p:0,t:'The camera spots a person far away. YOLO draws a box around them.'},
+{x:230,y:112,s:.7,lv:'Watch',c:'var(--watch)',r:'0.38',o:0,p:0,t:'They move closer. The system tracks their distance and speed.'},
+{x:170,y:106,s:.9,lv:'Alert',c:'var(--alert)',r:'0.66',o:1,p:0,t:'An object appears in their hand. The weighted risk score jumps.'},
+{x:120,y:100,s:1.05,lv:'High Alert',c:'var(--high)',r:'0.88',o:1,p:1,t:'Very close and moving fast: High Alert goes to trusted contacts.'}];
+const F=[
+{b:72,c:'var(--safe)',ph:1,t:'FirstCare reads your heart rate from a Bluetooth sensor or smartwatch.'},
+{b:38,c:'var(--high)',ph:1,t:'Your heart rate drops too low and stays there.'},
+{b:38,c:'var(--high)',ph:2,t:'A full-screen "Are you OK?" alert starts a 30-second countdown.'},
+{b:38,c:'var(--high)',ph:3,t:'No answer, so FirstCare texts your emergency contact and offers to call 911.'}];
+const mark=(id,k)=>[...$(id).children].forEach((e,i)=>e.classList.toggle('on',i===k));
+let k=0,cdT=null;
+function step(){
+const a=T[k];
+$('fig').style.transform=`translate(${a.x}px,${a.y}px) scale(${a.s})`;
+$('bx').setAttribute('stroke',a.c);$('lbg').setAttribute('fill',a.c);
+$('lbg').setAttribute('width',a.lv.length*10+24);
+$('lt').textContent=a.lv;$('lt').setAttribute('fill',a.lv==='High Alert'?'#fff':'#111');
+$('rs').textContent='Risk score '+a.r;$("hold").style.opacity=a.o;
+$('pop').style.transform=a.p?'translate(0,0)':'translate(0,90px)';$('pop').style.opacity=a.p;
+$('tc').textContent=a.t;mark('ts',k);
+const f=F[k];
+$('bpm').textContent=f.b;$('bpm').setAttribute('fill',f.c);$('ecg').setAttribute('stroke',f.c);
+$('ecg').style.animationDuration=f.b<50?'4s':'2s';
+['ph1','ph2','ph3'].forEach((p,i)=>$(p).setAttribute('opacity',f.ph===i+1?1:0));
+clearInterval(cdT);$('cd').textContent='30';
+if(f.ph===2){let n=30;cdT=setInterval(()=>{n=Math.max(0,n-3);$('cd').textContent=n},250)}
+$('fc').textContent=f.t;mark('fs',k);
+k=(k+1)%4;
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){k=3;step()}else{step();setInterval(step,3200)}
+document.getElementById('tl').innerHTML=tl.map(([h,o,b])=>`<div class="row"><div><h3>${esc(h)}</h3><div class="org">${esc(o)}</div></div><ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
