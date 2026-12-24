@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hydra: set a new password</title>
+<style>
+body{margin:0;background:#0b0a10;color:#eef3f8;font:16px/1.6 system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.box{width:100%;max-width:420px;padding:28px}
+h1{font-size:26px;margin:0 0 8px}
+p{color:#9fb0c0;margin:8px 0}
+input{width:100%;box-sizing:border-box;background:#17151f;color:#f3e9dc;border:1px solid #243041;border-radius:12px;padding:14px;font-size:16px;margin:8px 0}
+button{width:100%;background:#2fa8ff;color:#04121f;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:600;margin-top:8px}
+button:disabled{opacity:.5}
+.msg{margin-top:12px;color:#ffb4a8}
+.ok{color:#7ee2a8}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>💧 Set a new password</h1>
+  <p id="intro">Checking your reset link…</p>
+  <form id="f" hidden>
+    <input id="p1" type="password" placeholder="New password (6+ characters)" autocomplete="new-password" minlength="6" required>
+    <input id="p2" type="password" placeholder="Type it again" autocomplete="new-password" minlength="6" required>
+    <button id="b" type="submit">Save new password</button>
+  </form>
+  <p class="msg" id="m"></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  var intro = document.getElementById('intro'), form = document.getElementById('f'), m = document.getElementById('m');
+  var hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.get('error')) {
+    intro.textContent = 'This reset link has expired or was already used. Open Hydra and tap "Forgot password?" again.';
+    return;
+  }
+  var sb = supabase.createClient('https://vfvtvrtchqcumvkpzulx.supabase.co', 'sb_publishable_w8lpdNc1Fh0eR5gNmOKM5Q_L8A7wpLD',
+    { auth: { detectSessionInUrl: true, persistSession: false, flowType: 'implicit' } });
+  var ready = false;
+  function show() { if (ready) return; ready = true; intro.textContent = 'Choose a new password for your Hydra account.'; form.hidden = false; }
+  sb.auth.onAuthStateChange(function (ev, session) { if (session && (ev === 'PASSWORD_RECOVERY' || ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) show(); });
+  sb.auth.getSession().then(function (r) {
+    if (r.data.session) show();
+    else setTimeout(function () { if (!ready) intro.textContent = 'This page only works from the reset link in your email. Open Hydra and tap "Forgot password?".'; }, 2500);
+  });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault(); m.className = 'msg'; m.textContent = '';
+    var a = document.getElementById('p1').value, b = document.getElementById('p2').value;
+    if (a.length < 6) { m.textContent = 'Use at least 6 characters.'; return; }
+    if (a !== b) { m.textContent = 'The two passwords are different.'; return; }
+    document.getElementById('b').disabled = true;
+    var r = await sb.auth.updateUser({ password: a });
+    document.getElementById('b').disabled = false;
+    if (r.error) { m.textContent = 'Could not save it. Open the link from your email again.'; return; }
+    form.hidden = true; intro.textContent = '';
+    m.className = 'msg ok'; m.textContent = 'Done! Your password is changed. Open Hydra and sign in with the new password.';
+    await sb.auth.signOut();
+    history.replaceState(null, '', location.pathname);
+  });
+})();
+</script>
+</body>
+</html>
