@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydra: hydration tracker with a private vault</title>
+<meta name="description" content="Hydra is a water tracker with a private, end-to-end encrypted chat vault for two people. Free for Android and iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hydra 💧 Track your water. Keep your chats private.">
+<meta property="og:description" content="A real hydration tracker with a locked, end-to-end encrypted chat vault for two people. Free for Android and iPhone.">
+<meta property="og:image" content="https://aanke7.github.io/hydra/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a10;--card:#141821;--ink:#eef3f8;--mute:#9fb0c0;--blue:#2fa8ff;--line:#243041}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(800px 500px at 50% -10%,#123150 0,var(--bg) 60%);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:40px 20px 60px}
+.logo{font-size:64px;text-align:center;line-height:1}
+h1{font-family:Sora,system-ui,sans-serif;font-weight:800;font-size:40px;text-align:center;margin:10px 0 4px}
+.tag{text-align:center;color:var(--mute);font-size:18px;margin:0 0 28px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:16px;font-weight:600;font-size:18px;text-decoration:none;margin:12px 0}
+.primary{background:var(--blue);color:#04121f}
+.secondary{background:transparent;color:var(--ink);border:2px solid var(--blue)}
+.btn.off{opacity:.45;pointer-events:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0}
+.card h2{font-family:Sora,system-ui,sans-serif;font-size:18px;margin:0 0 8px}
+.card p,.card li{color:var(--mute);margin:6px 0}
+ul{padding-left:20px;margin:6px 0}
+.small{color:var(--mute);font-size:13px;text-align:center;margin-top:28px}
+.small a{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo" aria-hidden="true">💧</div>
+  <h1>Hydra</h1>
+  <p class="tag">Track your water. Keep your chats private.</p>
+
+  <a class="btn primary off" id="android" href="#" aria-disabled="true">🤖 Download for Android (coming soon)</a>
+  <a class="btn secondary" href="app/">🍎 Open on iPhone</a>
+
+  <div class="card">
+    <h2>What it does</h2>
+    <ul>
+      <li>A real hydration tracker: daily goal, streaks, weekly chart and reminders</li>
+      <li>A hidden, locked chat vault for you and one other person</li>
+      <li>Messages are end-to-end encrypted, so only the two of you can read them</li>
+      <li>Disappearing messages: keep, 1 hour or 24 hours</li>
+      <li>Locks with Face ID or your fingerprint, and closes when you leave the app</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Android</h2>
+    <p>Tap Download, open the file, and allow "Install unknown apps" if your phone asks. That's normal for apps outside the Play Store.</p>
+  </div>
+
+  <div class="card">
+    <h2>iPhone</h2>
+    <p>Open the link in <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>. Hydra then opens like a normal app, with Face ID.</p>
+  </div>
+
+  <div class="card">
+    <h2>Privacy</h2>
+    <p>Messages are encrypted on your phone before they are sent. The server stores only scrambled text it cannot read, and your secret key never leaves your phone. Your water data stays on your phone. Your email is used only to sign in. You can ask for your account and data to be deleted at any time by emailing <a href="mailto:Karthikankem7@gmail.com" style="color:var(--blue)">Karthikankem7@gmail.com</a>.</p>
+  </div>
+
+  <p class="small">Made by <a href="https://aanke7.github.io/portfolio/">Karthik Ankem</a> · Free · No ads</p>
+</div>
+</body>
+</html>
