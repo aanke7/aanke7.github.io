@@ -31,6 +31,9 @@ h1{font-family:Sora,system-ui,sans-serif;font-weight:800;font-size:40px;text-ali
 ul{padding-left:20px;margin:6px 0}
 .small{color:var(--mute);font-size:13px;text-align:center;margin-top:28px}
 .small a{color:var(--mute)}
+.inapp{display:none;background:#2a1d08;border:1px solid #ffb86b;border-radius:16px;padding:14px 16px;margin:0 0 18px;color:#ffe2bf}
+.inapp b{color:#ffb86b}
+.inapp .btn{margin:10px 0 0;min-height:48px;font-size:16px;background:#ffb86b;color:#2a1700}
 .badge{display:block;width:max-content;margin:0 auto 14px;background:rgba(47,168,255,.15);color:var(--blue);border:1px solid rgba(47,168,255,.4);border-radius:999px;padding:4px 14px;font-weight:600;font-size:13px;letter-spacing:.04em}
 .soon{text-align:center;color:var(--mute);font-size:14px;margin:4px 0 0}
 .shots{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 10px;margin:22px -4px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -44,6 +47,11 @@ details p{margin:8px 0 2px}
 </head>
 <body>
 <div class="wrap">
+  <div class="inapp" id="inapp">
+    <b>You're inside the Instagram browser.</b> Face ID and downloads don't work here.
+    <a class="btn" id="inappBtn" href="#">Open in Safari</a>
+    <p style="margin:8px 0 0;font-size:13px">If the button doesn't work: tap <b>•••</b> at the top right, then <b>Open in browser</b>.</p>
+  </div>
   <span class="badge">EARLY ACCESS · BETA</span>
   <div class="logo" aria-hidden="true">💧</div>
   <h1>Hydra</h1>
@@ -103,5 +111,21 @@ details p{margin:8px 0 2px}
 
   <p class="small">Made by <a href="https://aanke7.github.io/portfolio/">Karthik Ankem</a> · Free · No ads</p>
 </div>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|musical_ly|Line\//i.test(ua);
+  if (!inApp) return;
+  var url = 'https://aanke7.github.io/hydra/';
+  var btn = document.getElementById('inappBtn');
+  if (/Android/i.test(ua)) {
+    btn.textContent = 'Open in Chrome';
+    btn.href = 'intent://aanke7.github.io/hydra/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  } else {
+    btn.href = 'x-safari-' + url;
+  }
+  document.getElementById('inapp').style.display = 'block';
+})();
+</script>
 </body>
 </html>
